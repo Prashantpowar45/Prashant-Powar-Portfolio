@@ -1,36 +1,75 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
 
-const projects = [
-  { no:"01", name:"AI Smart Mock Interview", type:"LLM • FastAPI • PostgreSQL • Docker", description:"Intelligent mock interviews with tailored AI-generated questions, resume analysis, JWT authentication and structured feedback.", url:"https://github.com/Prashantpowar45/AI-Smart-Mock-Interview", color:"#b99cff" },
-  { no:"02", name:"Skinalyze", type:"TensorFlow • Deep Learning • Image Classification", description:"Skin-condition image classification pipeline with preprocessing and augmentation, achieving a 30% reduction in training loss.", url:"https://github.com/Prashantpowar45/Skinalyze", color:"#6be6e0" },
-  { no:"03", name:"YouTube Sentiment Analysis", type:"NLP • TF-IDF • scikit-learn", description:"End-to-end text classification pipeline evaluating multiple ML models, with 85%+ reported accuracy.", url:"https://github.com/Prashantpowar45/Youtube_Comment_Sentiment_Analysis", color:"#ffa8c0" }
-];
-const skills = [
-  ["AI / ML","Scikit-learn · Pandas · NumPy · Model Evaluation"],
-  ["Deep Learning","TensorFlow · Image Classification · NLP"],
-  ["Generative AI","LLMs · RAG · Prompt Engineering"],
-  ["Backend","Python · FastAPI · REST · PostgreSQL · JWT"],
-  ["Engineering","Java · SQL · Docker · Git · React.js"]
-];
-function Network() {
-  const wrap=useRef<HTMLDivElement>(null);
-  const [rotate,setRotate]=useState({x:0,y:0});
-  useEffect(()=>{ const move=(e:MouseEvent)=>{ const el=wrap.current;if(!el)return;const b=el.getBoundingClientRect();const x=(e.clientX-(b.left+b.width/2))/b.width;const y=(e.clientY-(b.top+b.height/2))/b.height;setRotate({x:-y*16,y:x*16});};window.addEventListener("mousemove",move);return()=>window.removeEventListener("mousemove",move)},[]);
-  const nodes=Array.from({length:22},(_,i)=>{const a=i*2.39996;const r=Math.sqrt((i+.5)/22)*143;return {x:200+Math.cos(a)*r,y:200+Math.sin(a)*r,z:i%4};});
-  return <div ref={wrap} className="network-wrap" aria-label="Animated 3D neural network visualization"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/><div className="network-object" style={{transform:`rotateX(${rotate.x}deg) rotateY(${rotate.y}deg)`}}><svg viewBox="0 0 400 400" role="img" aria-label="Connected neural network nodes"><defs><linearGradient id="line" x1="0" x2="1"><stop stopColor="#9b80ff"/><stop offset="1" stopColor="#60e6e5"/></linearGradient><radialGradient id="dot"><stop stopColor="#fff"/><stop offset=".35" stopColor="#b3a5ff"/><stop offset="1" stopColor="#7446e7"/></radialGradient></defs>{nodes.map((n,i)=>nodes.filter((m,j)=>j>i&&Math.hypot(n.x-m.x,n.y-m.y)<120).map((m,j)=><line key={i+"-"+j} x1={n.x} y1={n.y} x2={m.x} y2={m.y} stroke="url(#line)" strokeOpacity=".27" strokeWidth="1"/>))}{nodes.map((n,i)=><g key={i}><circle cx={n.x} cy={n.y} r={n.z===0?7:4} fill="url(#dot)"/><circle cx={n.x} cy={n.y} r={n.z===0?14:9} fill="none" stroke="#a98bff" strokeOpacity=".18"/></g>)}</svg></div><span className="network-label">NEURAL SYSTEM // 3D</span><span className="network-spark spark-one"/><span className="network-spark spark-two"/></div>;
-}
-export default function Home(){
- const [menu,setMenu]=useState(false);
- return <main>
- <div className="ambient ambient-a"/><div className="ambient ambient-b"/><div className="grid-overlay"/>
- <header className="header shell"><a href="#home" className="brand"><span className="brand-mark">P<span>.</span></span><span>PRASHANT <b>POWAR</b></span></a><button className="menu-button" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">☰</button><nav className={menu?"nav open":"nav"}><a onClick={()=>setMenu(false)} href="#about">About</a><a onClick={()=>setMenu(false)} href="#projects">Projects</a><a onClick={()=>setMenu(false)} href="#skills">Skills</a><a onClick={()=>setMenu(false)} href="#open-source">Open Source</a><a className="nav-contact" onClick={()=>setMenu(false)} href="#contact">Let’s Talk ↗</a></nav></header>
- <section id="home" className="hero shell"><div className="hero-copy"><div className="eyebrow"><span className="live-dot"/> OPEN TO INTERNSHIP & FULL-TIME ROLES</div><p className="hero-kicker">HELLO, WORLD. I’M</p><h1>Prashant<br/><span>Powar<span className="dot">.</span></span></h1><h2>AI/ML Engineer <span className="separator">/</span> <em>Open-Source Contributor</em></h2><p className="intro">I build intelligent applications at the intersection of <strong>machine learning, generative AI and scalable backend engineering.</strong> Turning complex ideas into real-world systems.</p><div className="buttons"><a className="primary-button" href="#projects">Explore My Work <span>↗</span></a><a className="secondary-button" href="https://github.com/Prashantpowar45" target="_blank" rel="noreferrer">GitHub Profile ↗</a></div><div className="hero-stats"><div><b>9.12</b><span>CGPA / 10</span></div><div><b>230+</b><span>DSA PROBLEMS</span></div><div><b>2027</b><span>GRADUATION</span></div></div></div><Network/><a className="scroll-prompt" href="#about">SCROLL TO EXPLORE <span>↓</span></a></section>
- <section id="about" className="section shell"><div className="section-top"><span className="section-number">01 / ABOUT</span><span className="section-line"/></div><div className="about-layout"><div><h2 className="section-heading">Engineering the<br/><em>intelligent future.</em></h2></div><div className="about-body"><p>I’m a final-year B.Tech student in Computer Science & Business Systems at <strong>KIT’s College of Engineering, Kolhapur.</strong> My focus is on delivering useful AI products, from data preparation and model evaluation to production-minded APIs.</p><p>I enjoy creating LLM-powered applications, experimenting with deep learning, contributing to open-source projects and solving meaningful engineering challenges.</p><div className="about-meta"><span>📍 Kolhapur, India</span><span>🎓 Class of 2027</span></div></div></div></section>
- <section id="projects" className="section shell"><div className="section-top"><span className="section-number">02 / SELECTED WORK</span><span className="section-line"/></div><div className="section-heading-row"><h2 className="section-heading">Projects that<br/><em>speak for themselves.</em></h2><span className="muted">BUILT WITH PURPOSE // 2024—2026</span></div><div className="projects">{projects.map((p,i)=><a className="project-card" key={p.no} href={p.url} target="_blank" rel="noreferrer"><div className="project-top"><span className="project-index">{p.no} / FEATURED PROJECT</span><span className="project-arrow">↗</span></div><div className="project-visual" style={{["--project-accent" as string]:p.color}}><div className="project-visual-inner"><span className="project-glyph">{["◈","✳","≋"][i]}</span><div className="visual-ring visual-ring-a"/><div className="visual-ring visual-ring-b"/></div></div><div className="project-content"><h3>{p.name}</h3><p>{p.description}</p><span className="project-tags">{p.type}</span></div></a>)}</div></section>
- <section id="skills" className="section shell"><div className="section-top"><span className="section-number">03 / EXPERTISE</span><span className="section-line"/></div><h2 className="section-heading">The toolkit behind<br/><em>the thinking.</em></h2><div className="skill-list">{skills.map(([name,desc],i)=><div className="skill-row" key={name}><span className="skill-index">0{i+1}</span><h3>{name}</h3><span className="skill-desc">{desc}</span><span className="skill-end">↗</span></div>)}</div></section>
- <section id="open-source" className="section shell"><div className="section-top"><span className="section-number">04 / COMMUNITY & IMPACT</span><span className="section-line"/></div><div className="open-layout"><div><h2 className="section-heading">Learning in public.<br/><em>Building together.</em></h2><p className="open-description">Open source is where good ideas meet thoughtful collaboration. I contribute improvements that make developer tooling easier to use.</p><a className="text-link" href="https://github.com/foro-sh/pii-mcp/pull/68" target="_blank" rel="noreferrer">View merged contribution ↗</a></div><div className="contribution"><span className="contrib-status"><span className="live-dot"/> MERGED CONTRIBUTION</span><div className="contrib-num">#68</div><h3>pii-mcp</h3><p>Created Python and Node.js examples for PII masking in nested JSON and MCP middleware, with documentation and verification.</p><span className="contrib-footer">OCT 2026 / GITHUB</span></div></div></section>
- <section className="section shell"><div className="section-top"><span className="section-number">05 / MILESTONES</span><span className="section-line"/></div><h2 className="section-heading">Progress, measured<br/><em>by the work.</em></h2><div className="achievements"><div><strong>96.90</strong><span>Naukri Campus Young Turks percentile</span></div><div><strong>Top 20</strong><span>DecodeX finalist · Mumbai</span></div><div><strong>230+</strong><span>Java DSA problems on LeetCode</span></div></div><p className="cert-text">Certifications: AWS Academy / EduSkills AI & ML Virtual Internship · MongoDB Vector Search Skill Badge · Introduction to Python (Coursera)</p></section>
- <footer id="contact" className="footer"><div className="shell"><div className="section-top"><span className="section-number">06 / GET IN TOUCH</span><span className="section-line"/></div><span className="footer-kicker">HAVE AN IDEA? LET’S BUILD IT.</span><h2>Let’s make<br/><em>something great.</em></h2><a className="email-link" href="mailto:powarprashant68@gmail.com">powarprashant68@gmail.com <span>↗</span></a><div className="footer-bottom"><span>© {new Date().getFullYear()} PRASHANT POWAR</span><div><a href="https://github.com/Prashantpowar45" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://www.linkedin.com/in/prashant-powar-1108a7257/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="https://leetcode.com/u/prashant67/" target="_blank" rel="noreferrer">LEETCODE ↗</a></div><span>CRAFTED WITH CURIOSITY ✦</span></div></div></footer>
- </main>;
-}
+import { motion } from "framer-motion";
+
+import ParticlesContainer from "@/components/ParticlesContainer";
+import ProjectsBtn from "@/components/ProjectsBtn";
+import Avatar from "@/components/Avatar";
+import { fadeIn } from "@/variants";
+
+const Home = () => {
+  return (
+    <div className="bg-primary/60 h-full">
+      <div className="w-full h-full bg-linear-to-r from-primary/10 via-black/30 to-black/10">
+        <div className="text-center flex flex-col justify-center xl:pt-40 xl:text-left h-full container mx-auto">
+          <motion.h1
+            variants={fadeIn("down", 0.2)}
+            initial="hidden"
+            animate="show"
+            exit="hidden"
+            className="h1"
+          >
+            Hi, I’m <br />
+            <span className="text-accent">Prashant Powar.</span>
+          </motion.h1>
+
+          <motion.p
+            variants={fadeIn("down", 0.3)}
+            initial="hidden"
+            animate="show"
+            exit="hidden"
+            className="max-w-sm xl:max-w-xl mx-auto xl:mx-0 mb-10 xl:mb-16"
+          >
+            AI/ML Engineer and Open-Source Contributor. I build intelligent applications using machine learning, deep learning, LLMs and FastAPI. Final-year B.Tech student at KIT’s College of Engineering, Kolhapur.
+          </motion.p>
+          <a href="/resume.pdf" download className="text-accent relative z-20 mb-4">Download Resume ↓</a>
+
+          <div className="flex justify-center xl:hidden relative">
+            <ProjectsBtn />
+          </div>
+          <motion.div
+            variants={fadeIn("down", 0.4)}
+            initial="hidden"
+            animate="show"
+            exit="hidden"
+            className="hidden xl:flex"
+          >
+            <ProjectsBtn />
+          </motion.div>
+        </div>
+      </div>
+      <div className="w-7xl h-full absolute right-0 bottom-0 pointer-events-none">
+        <div
+          role="img"
+          className="bg-none xl:bg-explosion xl:bg-cover xl:bg-right xl:bg-no-repeat w-full h-full absolute mix-blend-color-dodge translate-z-0"
+          aria-hidden
+        />
+
+        <ParticlesContainer />
+
+        <motion.div
+          variants={fadeIn("up", 0.5)}
+          initial="hidden"
+          animate="show"
+          exit="hidden"
+          transition={{ duration: 1, ease: "easeInOut" }}
+          className="w-full h-full max-w-184.25 max-h-169.5 absolute -bottom-32 lg:bottom-0 lg:right-[8%]"
+        >
+          <Avatar />
+        </motion.div>
+      </div>
+    </div>
+  );
+};
+
+export default Home;
