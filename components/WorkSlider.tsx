@@ -10,7 +10,7 @@ import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/pagination";
 
-const workSlides = {"slides": [{"images": [{"title": "AI Smart Mock Interview", "path": "/project1.svg", "link": "https://github.com/Prashantpowar45/AI-Smart-Mock-Interview"}, {"title": "Skinalyze", "path": "/project2.svg", "link": "https://github.com/Prashantpowar45/Skinalyze"}, {"title": "YouTube Sentiment Analysis", "path": "/project3.svg", "link": "https://github.com/Prashantpowar45/Youtube_Comment_Sentiment_Analysis"}, {"title": "pii-mcp · PR #68", "path": "/project4.svg", "link": "https://github.com/foro-sh/pii-mcp/pull/68"}]}]};
+const workSlides = {"slides": [{"images": [{"title": "AI Smart Mock Interview", "path": "/project1.svg", "link": "https://github.com/Prashantpowar45/AI-Smart-Mock-Interview"}, {"title": "Skinalyze", "path": "/project2.svg", "link": "https://github.com/Prashantpowar45/Skinalyze"}, {"title": "YouTube Sentiment Analysis", "path": "/project3.svg", "link": "https://github.com/Prashantpowar45/Youtube_Comment_Sentiment_Analysis"}, {"title": "pii-mcp · PR #68", "path": "/project4.svg", "link": "https://github.com/foro-sh/pii-mcp/pull/68"}]}, {"images": [{"title": "Shramii Voice AI Agent", "path": "/project5.svg", "link": "https://github.com/Dhairyasheelpatil3600/Shramii-Voice-AI-Agent"}]}]};
 
 const WorkSlider = () => {
   return (
