@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a22bd"/><stop offset="1" stop-color="#e838cc"/></linearGradient></defs>
+<rect width="1000" height="600" rx="36" fill="#171326"/>
+<circle cx="790" cy="140" r="210" fill="url(#g)" opacity=".25"/>
+<rect x="115" y="95" width="770" height="410" rx="28" fill="#241c3b" stroke="#9a7bff" stroke-width="4"/>
+<rect x="155" y="140" width="310" height="320" rx="18" fill="#34265b"/>
+<circle cx="310" cy="235" r="64" fill="none" stroke="#e8dfff" stroke-width="10"/>
+<path d="M260 350h100M260 385h150" stroke="#b9a6ff" stroke-width="12" stroke-linecap="round"/>
+<rect x="510" y="155" width="320" height="65" rx="12" fill="#4b347c"/>
+<rect x="510" y="250" width="250" height="18" rx="9" fill="#a995e8"/>
+<rect x="510" y="290" width="285" height="18" rx="9" fill="#7961bd"/>
+<rect x="510" y="350" width="140" height="55" rx="14" fill="url(#g)"/>
+<text x="500" y="555" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff">SHRAMII · VOICE AI AGENT</text>
+</svg>
